@@ -1,0 +1,67 @@
+<div class="container mt-5 pt-5">
+
+  @if (cartItems.length > 0) {
+    <div class="cart-card-wrapper animate-fade-in">
+      <div class="table-responsive">
+        <table class="table custom-cart-table align-middle" id="cartTable">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 8%">#</th>
+              <th scope="col" style="width: 42%">პროდუქტი</th>
+              <th scope="col" style="width: 18%">ფასი</th>
+              <th scope="col" style="width: 22%">რაოდენობა</th>
+              <th scope="col" style="width: 10%" class="text-center">მოქმედება</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of cartItems; track item.product.id; let i = $index) {
+              <tr>
+                <td class="text-secondary fw-medium">{{ i + 1 }}</td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <img [src]="item.product.image" [alt]="item.product.name" class="product-cart-img me-3">
+                    <span class="fw-semibold text-dark fs-6">{{ item.product.name }}</span>
+                  </div>
+                </td>
+                <td class="fw-bold text-dark">
+                  {{ item.product.price * item.quantity }} ₾
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <button type="button" class="qty-btn"
+                            (click)="decreaseQuantity(item)" [disabled]="item.quantity <= 1">-</button>
+                    <span class="fw-bold text-dark" style="min-width: 20px; text-align: center;">{{ item.quantity }}</span>
+                    <button type="button" class="qty-btn"
+                            (click)="increaseQuantity(item)">+</button>
+                  </div>
+                </td>
+                <td class="text-center">
+                  <button type="button" class="btn-delete-trash"
+                          (click)="removeAll(item)" title="წაშლა">
+                    <i class="bi bi-trash fs-5"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr class="grand-total-row fw-bold">
+              <td colspan="2" class="text-end text-secondary py-4">ჯამური ფასი:</td>
+              <td colspan="3" class="total-accent py-4 text-start">{{ grandTotal }} ₾</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-cart-box text-center p-5 animate-fade-in">
+      <div class="mb-4">
+        <i class="bi bi-cart-x text-muted" style="font-size: 4rem; opacity: 0.4;"></i>
+      </div>
+      <h3 class="fw-bold text-dark mb-3">კალათა ცარიელია</h3>
+      <p class="text-muted mb-4">თქვენს კალათაში პროდუქტები ჯერ არ დაგიმატებიათ</p>
+      <a routerLink="/home" class="btn btn-shop-redirect shadow-sm">პროდუქციის დათვალიერება</a>
+    </div>
+  }
+
+</div>

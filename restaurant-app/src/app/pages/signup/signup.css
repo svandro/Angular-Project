@@ -1,0 +1,99 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.auth-container {
+  background: linear-gradient(135deg, #700606 0%, #860909 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.auth-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 460px;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  border: none;
+}
+
+.auth-card h2 {
+  color: #212529;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 28px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #334155;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control::placeholder {
+  color: #94a3b8;
+}
+
+.form-control:focus {
+  background-color: #ffffff;
+  border-color: #860909;
+  box-shadow: 0 0 0 4px rgba(134, 9, 9, 0.15);
+}
+
+.btn-submit {
+  width: 100%;
+  background: #860909;
+  color: #ffffff;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(134, 9, 9, 0.2);
+  margin-top: 5px;
+}
+
+.btn-submit:hover {
+  background: #a11212;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(134, 9, 9, 0.3);
+}
+
+.card-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 20px;
+}
+
+.card-footer a {
+  color: #860909;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+  margin-left: 4px;
+}
+
+.card-footer a:hover {
+  color: #a11212;
+  text-decoration: underline;
+}

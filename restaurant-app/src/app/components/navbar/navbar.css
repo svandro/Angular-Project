@@ -1,0 +1,34 @@
+.navbar-custom {
+  background-color: #860909;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 990px) {
+  .mobile-animated-menu {
+    display: block !important;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-10px);
+    transition: max-height 0.4s ease-in-out, opacity 0.3s ease, transform 0.3s ease-in-out;
+  }
+
+  .mobile-animated-menu.show {
+    max-height: 350px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .navbar-nav {
+    padding-bottom: 15px;
+  }
+}
+
+.position-absolute {
+  transform: translate(-30%, -30%) !important;
+}
+
+.cart-badge-fix {
+  font-size: 0.65rem;
+  transform: translate(-20%, -30%) !important;
+}

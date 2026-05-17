@@ -1,0 +1,75 @@
+<nav class="navbar navbar-expand-lg fixed-top navbar-custom" data-bs-theme="dark">
+  <div class="container py-2">
+    <a class="navbar-brand text-light fw-bold m-0" routerLink="/home">Sandro's Project</a>
+
+    <div class="d-flex align-items-center gap-2">
+      <button
+        class="navbar-toggler"
+        type="button"
+        (click)="toggleMenu()"
+        title="Toggle navigation"
+        aria-label="Toggle navigation"
+        [attr.aria-expanded]="!isMenuCollapsed"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse mobile-animated-menu" [class.show]="!isMenuCollapsed">
+      <hr class="d-lg-none my-3 text-light-50" />
+      <div class="navbar-nav ms-auto d-flex align-items-lg-center gap-3">
+        <a
+          class="nav-link d-inline-flex align-items-center position-relative me-lg-3"
+          routerLink="/cart"
+          title="კალათა"
+          (click)="isMenuCollapsed = true"
+        >
+          <div class="position-relative d-inline-block">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              class="bi bi-cart2"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5M3.14 5l1.25 5h8.22l1.25-5zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0"
+              />
+            </svg>
+
+            @if (cartQuantity > 0) {
+              <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill px-2 cart-badge-fix">
+                {{ cartQuantity }}
+              </span>
+            }
+          </div>
+        </a>
+
+        <div class="header-actions d-flex gap-2 mt-2 mt-lg-0">
+          @if (isLoggedIn) {
+            <button
+              (click)="logout(); isMenuCollapsed = true"
+              class="btn btn-outline-light w-100 w-lg-auto btn-sm py-2 px-3"
+            >
+              Logout
+            </button>
+          } @else {
+            <a
+              routerLink="/login"
+              class="btn btn-outline-light w-100 w-lg-auto btn-sm py-2 px-3"
+              (click)="isMenuCollapsed = true"
+              >Login</a
+            >
+            <a
+              routerLink="/signup"
+              class="btn btn-light text-dark w-100 w-lg-auto btn-sm py-2 px-3"
+              (click)="isMenuCollapsed = true"
+              >Signup</a
+            >
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

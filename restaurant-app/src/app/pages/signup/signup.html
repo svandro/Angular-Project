@@ -1,0 +1,18 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>რეგისტრაცია</h2>
+    <form (submit)="signup($event)">
+      <input type="text" id="firstname" placeholder="სახელი" class="form-control" required>
+      <input type="text" id="lastname" placeholder="გვარი" class="form-control" required>
+      <input type="email" id="email" placeholder="ელ-ფოსტა" class="form-control" autocomplete="email" required>
+      <input type="tel" id="phone" placeholder="ტელეფონი" class="form-control" required>
+      <input type="password" id="password" placeholder="პაროლი" class="form-control" autocomplete="new-password" required>
+
+      <button type="submit" class="btn-submit">რეგისტრაცია</button>
+    </form>
+
+    <div class="card-footer">
+      <p>უკვე გაქვთ ანგარიში? <a routerLink="/login">ავტორიზაცია</a></p>
+    </div>
+  </div>
+</div>

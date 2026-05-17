@@ -1,0 +1,15 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>ავტორიზაცია</h2>
+    <form (submit)="signin($event)">
+      <input type="tel" id="tel" placeholder="ტელეფონის ნომერი" class="form-control" autocomplete="username" required>
+      <input type="password" id="password" placeholder="პაროლი" class="form-control" autocomplete="current-password" required>
+
+      <button type="submit" class="btn-submit">შესვლა</button>
+    </form>
+
+    <div class="card-footer">
+      <p>არ გაქვს ანგარიში? <a routerLink="/signup">რეგისტრაცია</a></p>
+    </div>
+  </div>
+</div>
